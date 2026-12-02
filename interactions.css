@@ -1,0 +1,67 @@
+/* Homepage art direction; case-study layouts retain their own styling. */
+.portfolio { --paper:#f8f6f2; --ink:#292b29; --muted:#65675f; }
+.portfolio .nav { position:fixed; z-index:30; top:20px; left:50%; transform:translateX(-50%); width:min(650px,calc(100% - 32px)); height:70px; padding:10px 14px 10px 24px; border:1px solid #d6d3ce; border-radius:20px; background:#f4f2ece6; backdrop-filter:blur(20px); box-shadow:0 8px 32px #33331b08; }
+.portfolio .wordmark { font-size:28px; }
+.portfolio .nav nav { gap:6px; }
+.portfolio .nav nav>a { padding:11px 13px; border-radius:11px; transition:background .2s,color .2s; }
+.portfolio .nav nav>a[aria-current],.portfolio .nav nav>a:hover { background:#e4e5dc; }
+.portfolio .nav nav>.nav-contact { background:var(--ink); color:var(--paper); border:0; margin-left:5px; }
+.portfolio .nav-contact span { margin-left:6px; }
+.portfolio section { scroll-margin-top:112px; }
+.portfolio .hero { position:relative; padding-top:175px; text-align:center; isolation:isolate; }
+.hero-halo { position:absolute; z-index:-1; width:min(730px,90%); height:420px; top:105px; left:50%; transform:translateX(-50%); background:radial-gradient(ellipse at 25% 50%,#dae8c9b0,transparent 60%),radial-gradient(ellipse at 75% 35%,#ddd5f2a0,transparent 60%); filter:blur(26px); pointer-events:none; }
+.portfolio .hero>.eyebrow { justify-content:center; }
+.portfolio .hero h1 { font-size:clamp(56px,8.3vw,118px); line-height:1.04; letter-spacing:-.065em; margin:34px 0; }
+.portfolio .hero h1 .serif { color:#667a4e; }
+.portfolio .hero-bottom { flex-direction:column; gap:25px; }
+.portfolio .hero-bottom p { max-width:490px; font-size:16px; }
+.portfolio .round-link { border:1px solid #d3d9c6; background:#ffffff80; padding:7px 7px 7px 22px; border-radius:50px; gap:22px; }
+.portfolio .round-link b { width:44px; height:44px; font-size:24px; }
+.portfolio .hero-foot { text-align:left; margin-top:62px; }
+.hero-kicker { display:inline-flex; gap:9px; align-items:center; border:1px solid #d6dbcf; border-radius:30px; padding:9px 15px; background:#ffffff70; }
+.portfolio .project-visual { border-radius:24px; background:radial-gradient(ellipse at 85% 0%,#e6dfee,transparent 65%),#dfe7d1; }
+.portfolio .project-arrow { transition:transform .3s,background .3s; }
+.portfolio .project-visual:is(:hover,:focus-visible) .project-arrow { transform:rotate(45deg); background:var(--lime); }
+.portfolio .device-phone { transition:transform .5s; }
+.portfolio .project-visual:is(:hover,:focus-visible) .device-phone { transform:rotate(1deg) translateY(-10px); }
+.portfolio .project-visual:focus-visible .device-desktop { transform:rotate(-1deg) translateY(-5px); }
+.portfolio .about { background:#eeefe8; border-radius:36px; }
+.portfolio .monogram { background:linear-gradient(140deg,#dee9cc,#dfd8e9); border-radius:140px 140px 24px 24px; }
+.portfolio .certificate { border-radius:16px; }
+.service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.service-card { position:relative; min-height:345px; padding:28px; border:1px solid #d9d8d1; border-radius:22px; overflow:hidden; background:radial-gradient(ellipse at 0% 100%,#dde8cb,transparent 75%),#f2f2ed; transition:transform .3s,box-shadow .3s; }
+.service-card:nth-child(2) { background:radial-gradient(ellipse at 0% 100%,#e0d8ef,transparent 75%),#f2f0f3; }
+.service-card:nth-child(3) { background:radial-gradient(ellipse at 0% 100%,#eed8c9,transparent 75%),#f4f0ed; }
+.service-card:before { content:''; position:absolute; inset:0; background:radial-gradient(250px circle at var(--pointer-x,50%) var(--pointer-y,50%),#ffffffa0,transparent); opacity:0; transition:opacity .3s; pointer-events:none; }
+.service-card:is(:hover,:focus-within) { transform:translateY(-7px); box-shadow:0 18px 35px #3031270c; }
+.service-card:is(:hover,:focus-within):before { opacity:1; }
+.service-card>* { position:relative; }
+.service-number { display:block; font-family:Georgia,serif; font-size:76px; line-height:1; color:#5a635a; opacity:.55; margin-bottom:43px; }
+.service-card h3 { font-size:23px; letter-spacing:-.7px; margin-bottom:14px; }
+.service-card p { font-size:14px; line-height:1.8; color:#5b5e56; margin:0; }
+.portfolio .toolbox { margin-top:32px; }
+.portfolio .contact { border-radius:36px 36px 0 0; }
+.portfolio .contact h2>a { transition:transform .3s; }
+.portfolio .contact h2>a:hover { transform:rotate(45deg); }
+.reveal { opacity:1; }
+@media(prefers-reduced-motion:no-preference) {
+  .reveal.is-pending { opacity:0; transform:translateY(24px); }
+  .reveal { transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
+  .portfolio .hero h1 { animation:hero-arrive .9s both; }
+  .hero-halo { animation:halo-drift 12s ease-in-out infinite alternate; }
+  @keyframes hero-arrive { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes halo-drift { to { transform:translateX(-50%) translateY(20px) scale(1.08); } }
+}
+@media(max-width:900px) { .service-grid { gap:12px; } .service-card { padding:22px; } .service-card h3 { font-size:21px; } }
+@media(max-width:700px) {
+  .service-grid { grid-template-columns:1fr; } .service-card { min-height:240px; padding:28px; } .service-number { margin-bottom:25px; font-size:60px; }
+  .portfolio .nav { top:12px; height:64px; padding:8px 9px 8px 16px; border-radius:16px; }
+  .portfolio .nav nav { gap:1px; font-size:11px; } .portfolio .nav nav>a { padding:10px 8px; }
+  .portfolio .nav nav a[href='#services'] { display:block; } .portfolio .nav nav a[href='#about'] { display:none; }
+  .portfolio .wordmark { font-size:24px; } .portfolio .wordmark span { font-size:10px; }
+  .portfolio .hero { padding-top:135px; } .portfolio .hero h1 { font-size:clamp(42px,9.5vw,66px); }
+  .portfolio .hero-bottom { align-items:center; } .portfolio .hero-bottom p { font-size:15px; }
+  .portfolio .hero-foot { margin-top:45px; font-size:8px; letter-spacing:.8px; }
+  .portfolio .about { border-radius:24px; } .portfolio .contact { border-radius:24px 24px 0 0; }
+}
+@media(prefers-reduced-motion:reduce) { .portfolio *, .portfolio *:before { animation:none!important; transition:none!important; } .reveal.is-pending { opacity:1; transform:none; } }

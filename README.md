@@ -1,14 +1,21 @@
-# Tamilarasan portfolio
+# Tamilarasan portfolio (Next.js)
 
-Open `index.html` directly in your browser, or run `node server.cjs` from this folder and visit http://127.0.0.1:4173.
+## Run on your computer
+```
+npm install
+npm run dev
+```
+Open http://localhost:3000
 
-- `index.html`: home, selected work, about, services, and contact.
-- `axle-korp.html`: case study and accessible screenshot viewer (Escape closes it).
-- `styles.css`: responsive layout and typography.
-- `script.js`: image viewer and footer year.
+## Images
+All screenshots live in `public/images/` (including the 4 AI screenshots: `ai-course-1.jpg`, `ai-course-2.jpg`, `ai-quiz-1.jpg`, `ai-quiz-2.jpg`).
 
-No build or package installation is required. Google Fonts are optional; system fonts are used when offline. Keep the screenshot folders beside the HTML files.
+## Deploy to Vercel
+Push this folder to a GitHub repo, then import it in Vercel (framework: Next.js).
+Or from this folder: `npx vercel` and later `npx vercel --prod`.
 
-The copy uses the supplied profile, project description, and screenshots. No performance metrics or research findings have been invented. The live prototype link can be added when available. Original images and the profile PDF are unchanged.
-
-Before publishing, upload only the HTML, CSS, JavaScript, and referenced images. The profile PDF, local server, and review notes are not needed on the public site.
+## Where to edit
+- Text on the homepage: `app/page.jsx`
+- Case study text and numbers: `app/work/axle-korp/page.jsx` (arrays at the top)
+- Colours and layout: `app/globals.css`
+- Kolam drawing: `lib/kolam.js`

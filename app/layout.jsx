@@ -1,9 +1,21 @@
-import { Fraunces, Manrope } from 'next/font/google';
+import localFont from 'next/font/local';
 import Effects from '../components/Effects';
 import './globals.css';
 
-const fraunces = Fraunces({ subsets: ['latin'], weight: ['300', '400', '500'], style: ['normal', 'italic'], variable: '--font-fraunces' });
-const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-manrope' });
+// Fonts are self-hosted (latin, variable) so the build never depends on Google Fonts.
+const fraunces = localFont({
+  src: [
+    { path: './fonts/fraunces-latin.woff2', weight: '300 500', style: 'normal' },
+    { path: './fonts/fraunces-italic-latin.woff2', weight: '300 500', style: 'italic' },
+  ],
+  variable: '--font-fraunces',
+  fallback: ['Georgia', 'serif'],
+});
+const manrope = localFont({
+  src: [{ path: './fonts/manrope-latin.woff2', weight: '400 700', style: 'normal' }],
+  variable: '--font-manrope',
+  fallback: ['system-ui', 'sans-serif'],
+});
 
 export const metadata = {
   title: 'Tamilarasan M — Senior Product Designer',

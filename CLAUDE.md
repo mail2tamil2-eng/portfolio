@@ -6,7 +6,7 @@ Goal: get Senior / Lead Product Designer interviews. Content quality comes befor
 ## Stack
 - Next.js (App Router), plain JavaScript (.jsx), plain CSS in `app/globals.css`
 - Static export (`output: 'export'` in next.config.mjs), hosted on Vercel
-- Fonts: Fraunces (serif, headings) + Manrope (sans, body) via next/font
+- Fonts: Fraunces (serif, headings) + Manrope (sans, body), self-hosted in `app/fonts/` via next/font/local (Google Fonts downloads at build time failed on Vercel)
 
 ## Concept: the kolam
 "Dots are the rules. The line is the design."

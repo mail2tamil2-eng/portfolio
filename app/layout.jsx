@@ -18,9 +18,18 @@ const manrope = localFont({
 });
 
 export const metadata = {
+  metadataBase: new URL('https://tamilarasan-portfolio-azure.vercel.app'),
   title: 'Tamilarasan M — Senior Product Designer',
   description: 'Tamilarasan M is a Senior Product Designer in Chennai with 9+ years of experience. He designs SaaS, LMS and AI products and builds them as working prototypes with Claude Code and Codex.',
   openGraph: {
+    title: 'Tamilarasan M — Senior Product Designer',
+    description: 'Dots are the rules. The line is the design. SaaS, LMS and AI products, from requirement to working prototype.',
+    url: '/',
+    siteName: 'Tamilarasan M',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
     title: 'Tamilarasan M — Senior Product Designer',
     description: 'Dots are the rules. The line is the design. SaaS, LMS and AI products, from requirement to working prototype.',
   },

@@ -5,6 +5,18 @@ import Contact from '../../../components/Contact';
 export const metadata = {
   title: 'AXle Korp case study — Tamilarasan M',
   description: 'How Tamilarasan M, sole designer, replaced a rigid Moodle-based LMS with an AI-native learning platform, designed code-first across web and mobile.',
+  openGraph: {
+    title: 'AXle Korp: from Moodle to an AI-native LMS',
+    description: 'Case study by Tamilarasan M. Sole designer, 10+ modules, 4 roles, web and mobile. Designed code-first with Claude Code and Codex.',
+    url: '/work/axle-korp/',
+    siteName: 'Tamilarasan M',
+    type: 'article',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AXle Korp: from Moodle to an AI-native LMS',
+    description: 'Case study by Tamilarasan M. Sole designer, 10+ modules, 4 roles, web and mobile. Designed code-first with Claude Code and Codex.',
+  },
 };
 
 const TOC = [

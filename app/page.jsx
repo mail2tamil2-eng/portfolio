@@ -48,7 +48,6 @@ const JOBS = [
 const CERTS = [
   ['IxDF · 2026', 'Design for the 21st Century with Don Norman'],
   ['Coursera · 2023', 'Google UX Design'],
-  ['Udemy · 2022', 'UI/UX'],
 ];
 
 export default function Home() {
@@ -76,7 +75,7 @@ export default function Home() {
             </div>
             <div className="kolam-box">
               <Kolam size={5} />
-              <p className="kolam-cap" aria-hidden="true">Hover the dots</p>
+              <p className="kolam-cap" aria-hidden="true">Hover or tap the dots</p>
             </div>
           </div>
         </section>

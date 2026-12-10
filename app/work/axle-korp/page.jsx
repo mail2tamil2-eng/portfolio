@@ -21,7 +21,7 @@ export const metadata = {
 
 const TOC = [
   ['problem', 'Problem'], ['product', 'The product'], ['process', 'How I worked'], ['roles', 'Role dashboards'],
-  ['ai', 'Designing AI features'], ['decisions', 'Key decisions'], ['mobile', 'Mobile'], ['outcome', 'Outcome'], ['learned', 'What I learned'],
+  ['ai', 'Designing AI features'], ['impact', 'Impact'], ['ai-changed', 'What AI changed'], ['decisions', 'Key decisions'], ['mobile', 'Mobile'], ['outcome', 'Outcome'], ['learned', 'What I learned'],
 ];
 
 const FEATURES = ['AI Course Generator', 'AI Quiz Generator', 'AI Content Authoring', 'Instructor-Led Training', 'Surveys', 'Competency Management', 'Administration', 'Role-based Dashboards'];
@@ -59,6 +59,22 @@ const PHONES = [
   ['mobile-home-list.png', 'Home · list', 'Mobile home with completion, hours, level and a course list'],
   ['mobile-home-grid.png', 'Home · grid', 'Mobile home with courses as grid cards'],
   ['mobile-my-courses.png', 'My Courses', 'Mobile My Courses with search, category filters and course cards'],
+];
+
+// Impact cards: [big number, short label, one line of context].
+// TODO: replace every [bracketed] placeholder with real numbers before publishing.
+const IMPACT = [
+  ['[X → Y]', 'steps to find a course', '[One line of context, e.g. what changed in the flow.]'],
+  ['33', '[client companies / learners]', '[One line of context.]'],
+  ['[N]', 'AI modules shipped', '[One line of context.]'],
+];
+
+// What AI changed: [title, text]. TODO: replace each [bracketed] text with your own words.
+const AI_CHANGED = [
+  ['AI in the product', '[my text]'],
+  ['AI in my process', '[my text]'],
+  ['What didn’t work', '[my text]'],
+  ['Where AI stays out', '[my text]'],
 ];
 
 // Add real numbers here when you have them, e.g. ['~2 wks → ~4 days', 'requirement to a reviewable module'].
@@ -144,7 +160,19 @@ export default function AxleKorp() {
                 <div className="gallery">{AI_SHOTS.map(([f, t, s, a]) => <Shot key={f} file={f} title={t} sub={s} alt={a} />)}</div>
               </Block>
 
-              <Block id="decisions" n="06" label="Key decisions" title="Three choices that shaped the work.">
+              <Block id="impact" n="06" label="Impact" title="What it changed, in numbers.">
+                <div className="facts impact">
+                  {IMPACT.map(([b, s, c]) => <div key={s} className="fact"><b>{b}</b><span>{s}</span><p>{c}</p></div>)}
+                </div>
+              </Block>
+
+              <Block id="ai-changed" n="07" label="What AI changed" title="Where AI helped, and where it didn’t.">
+                <div className="ai-changed">
+                  {AI_CHANGED.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
+                </div>
+              </Block>
+
+              <Block id="decisions" n="08" label="Key decisions" title="Three choices that shaped the work.">
                 <div className="decisions">
                   {DECISIONS.map(([t, why, trade], i) => (
                     <article key={t} className="decision">
@@ -155,17 +183,17 @@ export default function AxleKorp() {
                 </div>
               </Block>
 
-              <Block id="mobile" n="07" label="Mobile" title="Learning, within reach.">
+              <Block id="mobile" n="09" label="Mobile" title="Learning, within reach.">
                 <p>I designed the mobile app across all features: sign-in, a home with progress at a glance, and course discovery in list and grid views with search and filters.</p>
                 <div className="gallery phones">{PHONES.map(([f, t, a]) => <Shot key={f} file={f} title={t} alt={a} />)}</div>
               </Block>
 
-              <Block id="outcome" n="08" label="Outcome so far" title="What changed.">
+              <Block id="outcome" n="10" label="Outcome so far" title="What changed.">
                 <div className="facts">{FACTS.map(([b, s]) => <div key={s} className="fact"><b>{b}</b><span>{s}</span></div>)}</div>
                 <p className="note">AXle Korp is in progress. The designs were validated with PM and BA teams through live prototype reviews. Usability testing with end users is the next step.</p>
               </Block>
 
-              <Block id="learned" n="09" label="What I learned" title="AI changes the how. Not the why.">
+              <Block id="learned" n="11" label="What I learned" title="AI changes the how. Not the why.">
                 <p>AI made me much faster at turning requirements into working screens. It also made mistakes: it ignored the design system, missed states and got complex business logic wrong.</p>
                 <div className="callout"><p>AI does not replace design thinking. Clear rules, careful review and real feedback are what make AI output good enough to ship.</p></div>
               </Block>

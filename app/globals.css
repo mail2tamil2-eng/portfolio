@@ -180,6 +180,14 @@ footer a:hover{color:var(--rice)}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
 .fact b{display:block;font:400 46px/1 var(--serif);color:var(--kumkum);margin-bottom:10px}
 .fact span{font-size:14px;color:var(--muted)}
+.impact .fact b{font-size:clamp(34px,4vw,46px);overflow-wrap:anywhere}
+.impact .fact span{display:block;font-weight:600;color:var(--ink);font-size:15px}
+.impact .fact p{margin-top:8px;font-size:14px;color:var(--muted)}
+.ai-changed{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.ai-changed article{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--kumkum);border-radius:var(--radius);padding:24px 26px}
+.ai-changed article:nth-child(3){border-top-color:var(--turmeric)}
+.ai-changed h3{font-size:22px;margin-bottom:8px}
+.ai-changed p{color:var(--muted);font-size:15px}
 .note{margin-top:20px;font-size:14px;color:var(--muted);max-width:680px}
 .next-case{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:40px 0 100px;border-top:1px solid var(--line)}
 dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh}
@@ -218,7 +226,7 @@ dialog button{position:fixed;top:20px;right:20px;background:var(--rice);border:0
   .head{flex-direction:column;align-items:start}
   .project .info{padding:26px}
   .stats{gap:18px}
-  .gallery,.facts{grid-template-columns:1fr}
+  .gallery,.facts,.ai-changed{grid-template-columns:1fr}
   .shot button{height:260px}
   .gallery.phones .shot button{height:300px}
   .case-hero{padding-top:120px}

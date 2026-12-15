@@ -7,7 +7,7 @@ export const metadata = {
   description: 'How Tamilarasan M, sole designer, replaced a rigid Moodle-based LMS with an AI-native learning platform, designed code-first across web and mobile.',
   openGraph: {
     title: 'AXle Korp: from Moodle to an AI-native LMS',
-    description: 'Case study by Tamilarasan M. Sole designer, 10+ modules, 4 roles, web and mobile. Designed code-first with Claude Code and Codex.',
+    description: 'Case study by Tamilarasan M. Sole designer, 8 modules and 4 role-based dashboards, web and mobile. Designed code-first with Claude Code and Codex.',
     url: '/work/axle-korp/',
     siteName: 'Tamilarasan M',
     type: 'article',
@@ -15,13 +15,13 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'AXle Korp: from Moodle to an AI-native LMS',
-    description: 'Case study by Tamilarasan M. Sole designer, 10+ modules, 4 roles, web and mobile. Designed code-first with Claude Code and Codex.',
+    description: 'Case study by Tamilarasan M. Sole designer, 8 modules and 4 role-based dashboards, web and mobile. Designed code-first with Claude Code and Codex.',
   },
 };
 
 const TOC = [
   ['problem', 'Problem'], ['product', 'The product'], ['process', 'How I worked'], ['roles', 'Role dashboards'],
-  ['ai', 'Designing AI features'], ['impact', 'Impact'], ['ai-changed', 'What AI changed'], ['decisions', 'Key decisions'], ['mobile', 'Mobile'], ['outcome', 'Outcome'], ['learned', 'What I learned'],
+  ['ai', 'Designing AI features'], ['impact', 'Impact'], ['ai-changed', 'What AI changed'], ['decisions', 'Key decisions'], ['mobile', 'Mobile'],
 ];
 
 const FEATURES = ['AI Course Generator', 'AI Quiz Generator', 'AI Content Authoring', 'Instructor-Led Training', 'Surveys', 'Competency Management', 'Administration', 'Role-based Dashboards'];
@@ -52,6 +52,7 @@ const DECISIONS = [
   ['Prototype in code, not only in Figma', 'A working link ended the “it won’t work” debate. Teams could test real behaviour early.', 'More technical effort, and developers still needed some Figma references for handoff.'],
   ['A human review step after every AI draft', 'Course outlines and quizzes are never published directly. Users stay in control of what learners see.', 'One extra step for the admin, in exchange for trust and quality.'],
   ['Rules for the AI, not only prompts', 'Early AI-built modules looked different from each other. I added DESIGN.md, AGENTS.md and Storybook, so every new module starts from the same system.', 'Setup time before building, but much less rework afterwards.'],
+  ['Dashboard and reports on one page', 'I merged widgets and reports into one page, so admins don’t switch between screens.', 'The page is now dense. Next, I would add filters and collapsible sections, so admins see the summary first and open details only when needed.', 'Admins saw summary widgets on the dashboard, then opened a separate report page to see the full data.'],
 ];
 
 const PHONES = [
@@ -61,27 +62,34 @@ const PHONES = [
   ['mobile-my-courses.png', 'My Courses', 'Mobile My Courses with search, category filters and course cards'],
 ];
 
-// Impact cards: [big number, short label, one line of context].
-// TODO: replace every [bracketed] placeholder with real numbers before publishing.
+// Impact cards: [big number, what it means].
 const IMPACT = [
-  ['[X → Y]', 'steps to find a course', '[One line of context, e.g. what changed in the flow.]'],
-  ['33', '[client companies / learners]', '[One line of context.]'],
-  ['[N]', 'AI modules shipped', '[One line of context.]'],
+  ['33', 'client companies now use AXle Korp instead of Moodle'],
+  ['2 screens → 1', 'Admins see summaries and full reports in one place'],
+  ['1 + 6', '1 designer and 6 developers built the full platform'],
+  ['~1 month', 'to design and ship each module'],
 ];
 
-// What AI changed: [title, text]. TODO: replace each [bracketed] text with your own words.
+// What I designed: [group, items, highlight with accent colour?]
+const DESIGNED = [
+  ['AI modules', ['AI Role-play', 'AI Quiz Generation', 'AI Course Creation', 'AI SCORM Creation'], true],
+  ['Platform modules', ['Survey Management', 'Training Request Management', 'Competency', 'E-commerce']],
+  ['Role-based dashboards', ['Admin', 'Reporting Manager', 'Trainer', 'Learner']],
+];
+
+// What AI changed: [title, text].
 const AI_CHANGED = [
-  ['AI in the product', '[my text]'],
-  ['AI in my process', '[my text]'],
-  ['What didn’t work', '[my text]'],
-  ['Where AI stays out', '[my text]'],
+  ['AI in the product', 'I designed 4 AI modules: role-play practice, quiz generation, course creation and SCORM creation. They help admins and trainers create learning content much faster.'],
+  ['AI in my process', 'Our team built parts of the LMS with Claude Code and GPT. For some screens we skipped Figma and went straight to working prototypes. This made feedback with developers much faster.'],
+  ['What didn’t work', 'AI often ignored the design system, missed states and got complex business logic wrong.'],
+  ['Where AI stays out', 'Final design decisions, accessibility checks and client branding stay with me. AI speeds up the work, but I own the quality.'],
 ];
 
-// Add real numbers here when you have them, e.g. ['~2 wks → ~4 days', 'requirement to a reviewable module'].
-const FACTS = [
-  ['10+', 'modules designed for web and mobile'],
-  ['4', 'role-based dashboards'],
-  ['Live', 'prototypes reviewed by PM and BA on Vercel'],
+// What I learned: short points, shown at the end of "What AI changed".
+const LEARNED = [
+  'AI made me much faster at turning requirements into working screens.',
+  'AI changes the how, not the why. It does not replace design thinking.',
+  'Clear rules, careful review and real feedback make AI output good enough to ship.',
 ];
 
 function Shot({ file, title, sub, alt }) {
@@ -115,7 +123,7 @@ export default function AxleKorp() {
             <p className="sub">From a rigid Moodle-based LMS to an AI-native learning platform, designed code-first so new ideas could be <em>tested, not just debated.</em></p>
             <div className="meta">
               <div><p className="label">My role</p><p>Senior Product Designer<br />Sole designer</p></div>
-              <div><p className="label">Scope</p><p>10+ modules · 4 roles<br />Web and mobile</p></div>
+              <div><p className="label">Scope</p><p>8 modules and 4 role-based dashboards<br />Web and mobile</p></div>
               <div><p className="label">Team</p><p>PM, BA team,<br />front-end and back-end devs</p></div>
               <div><p className="label">Tools</p><p>Figma · Claude Code · Codex<br />Storybook · Git · Vercel</p></div>
             </div>
@@ -137,7 +145,7 @@ export default function AxleKorp() {
 
               <Block id="product" n="02" label="The product" title="Many capabilities. One experience.">
                 <p>AXle Korp brings learning, AI-powered content creation, training and administration into one B2B and B2C platform. It serves admins, learners, trainers and reporting managers on web and mobile.</p>
-                <p>As the sole designer, I designed 10+ modules across both apps, including a dashboard for each role.</p>
+                <p>As the sole designer, I designed 8 modules and 4 role-based dashboards across both apps.</p>
                 <div className="chips">{FEATURES.map(f => <span key={f}>{f}</span>)}</div>
               </Block>
 
@@ -162,7 +170,18 @@ export default function AxleKorp() {
 
               <Block id="impact" n="06" label="Impact" title="What it changed, in numbers.">
                 <div className="facts impact">
-                  {IMPACT.map(([b, s, c]) => <div key={s} className="fact"><b>{b}</b><span>{s}</span><p>{c}</p></div>)}
+                  {IMPACT.map(([b, s]) => <div key={b} className="fact"><b>{b}</b><span>{s}</span></div>)}
+                </div>
+                <p className="note">Time per module is approximate.</p>
+
+                <div className="designed">
+                  <h3>What I designed</h3>
+                  {DESIGNED.map(([group, items, accent]) => (
+                    <div key={group} className={accent ? 'designed-group accent' : 'designed-group'}>
+                      <p className="label">{group}</p>
+                      <div className="chips">{items.map(i => <span key={i}>{i}</span>)}</div>
+                    </div>
+                  ))}
                 </div>
               </Block>
 
@@ -170,13 +189,21 @@ export default function AxleKorp() {
                 <div className="ai-changed">
                   {AI_CHANGED.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p></article>)}
                 </div>
+                <div className="learned">
+                  <p className="label">What I learned</p>
+                  <ul>{LEARNED.map(l => <li key={l}>{l}</li>)}</ul>
+                </div>
               </Block>
 
-              <Block id="decisions" n="08" label="Key decisions" title="Three choices that shaped the work.">
+              <Block id="decisions" n="08" label="Key decisions" title="Four choices that shaped the work.">
                 <div className="decisions">
-                  {DECISIONS.map(([t, why, trade], i) => (
+                  {DECISIONS.map(([t, why, trade, before], i) => (
                     <article key={t} className="decision">
-                      <div><p className="label">Decision 0{i + 1}</p><h3>{t}</h3><p>{why}</p></div>
+                      <div>
+                        <p className="label">Decision 0{i + 1}</p><h3>{t}</h3>
+                        {before && <p className="before"><b>Before:</b> {before}</p>}
+                        <p>{before && <b>Decision: </b>}{why}</p>
+                      </div>
                       <div className="trade"><p className="label">Trade-off</p><p>{trade}</p></div>
                     </article>
                   ))}
@@ -186,16 +213,6 @@ export default function AxleKorp() {
               <Block id="mobile" n="09" label="Mobile" title="Learning, within reach.">
                 <p>I designed the mobile app across all features: sign-in, a home with progress at a glance, and course discovery in list and grid views with search and filters.</p>
                 <div className="gallery phones">{PHONES.map(([f, t, a]) => <Shot key={f} file={f} title={t} alt={a} />)}</div>
-              </Block>
-
-              <Block id="outcome" n="10" label="Outcome so far" title="What changed.">
-                <div className="facts">{FACTS.map(([b, s]) => <div key={s} className="fact"><b>{b}</b><span>{s}</span></div>)}</div>
-                <p className="note">AXle Korp is in progress. The designs were validated with PM and BA teams through live prototype reviews. Usability testing with end users is the next step.</p>
-              </Block>
-
-              <Block id="learned" n="11" label="What I learned" title="AI changes the how. Not the why.">
-                <p>AI made me much faster at turning requirements into working screens. It also made mistakes: it ignored the design system, missed states and got complex business logic wrong.</p>
-                <div className="callout"><p>AI does not replace design thinking. Clear rules, careful review and real feedback are what make AI output good enough to ship.</p></div>
               </Block>
             </div>
           </div>
